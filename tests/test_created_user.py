@@ -1,7 +1,7 @@
 import allure
 import requests
 import pytest
-from data import Urls, InvalidUser
+from data import Urls, InvalidUser, Messages
 from helpers import generate_user_data
 
 
@@ -25,7 +25,7 @@ class TestCreatedUser:
         assert user_2_response.status_code == 403
 
         assert user_2_info['success'] == False
-        assert user_2_info['message'] == 'User already exists'
+        assert user_2_info['message'] == Messages.USER_ALREADY_EXISTS
 
     @allure.title('Неуспешное создание пользователя, с одним из незаполненных полей')
     @pytest.mark.parametrize('invalid_data', [InvalidUser.data, InvalidUser.data_2])
@@ -33,5 +33,5 @@ class TestCreatedUser:
         failed_user_response = requests.post(f'{Urls.burger_url}{Urls.register_user}', json=invalid_data)  # Создаём нового пользователя без однлго из обязательных полей
         user_info = failed_user_response.json()
         assert failed_user_response.status_code == 403
-        assert user_info['message'] == 'Email, password and name are required fields'
+        assert user_info['message'] == Messages.REQUIRED_FIELDS
         assert user_info['success'] == False

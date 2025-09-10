@@ -1,7 +1,7 @@
 import allure
 import requests
 import random
-from data import Urls, InvalidUser
+from data import Urls, Messages
 from helpers import generate_user_data
 
 
@@ -85,4 +85,4 @@ class TestCreatedOrder:
         order_response = requests.post(f'{Urls.burger_url}{Urls.order}', json=data, headers={'Authorization': access_token})
 
         assert created_user_response.status_code == 200
-        assert 'Internal Server Error' in order_response.text
+        assert Messages.INTERNAL_SERVER_ERROR in order_response.text

@@ -1,6 +1,6 @@
 import allure
 import requests
-from data import Urls
+from data import Urls, Messages
 from helpers import generate_user_data
 
 @allure.suite("Тестируем логин пользователя")
@@ -27,4 +27,4 @@ class TestLogin:
         }
         authorized_user_response = requests.post(f'{Urls.burger_url}{Urls.login}', json=wrong_user_data)  # авторизуемся с несуществующими же данными
         assert authorized_user_response.status_code == 401
-        assert authorized_user_response.json()['message'] == 'email or password are incorrect'
+        assert authorized_user_response.json()['message'] == Messages.INCORRECT_CREDENTIALS

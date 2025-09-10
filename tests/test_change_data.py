@@ -1,7 +1,7 @@
 import allure
 import requests
 from fakers import generated_email, generated_login
-from data import Urls
+from data import Urls, Messages
 from helpers import generate_user_data
 
 @allure.suite("Тестируем изменение данных пользователя")
@@ -63,7 +63,7 @@ class TestChange:
 
         assert created_user_response.status_code == 200 and created_user_response.json()['success']
         assert user_change_response.status_code == 401
-        assert user_info['message'] == 'You should be authorised' and user_info['success'] == False
+        assert user_info['message'] == Messages.SHOULD_BE_AUTHORIZED and user_info['success'] == False
 
     @allure.title('Изменяем данные пользователя неавторизованным пользователем - name')
     def test_change_not_auth_user_data_name(self):
@@ -79,7 +79,7 @@ class TestChange:
 
         assert created_user_response.status_code == 200 and created_user_response.json()['success']
         assert user_data_change.status_code == 401
-        assert user_info['message'] == 'You should be authorised' and user_info['success'] == False
+        assert user_info['message'] == Messages.SHOULD_BE_AUTHORIZED and user_info['success'] == False
 
     @allure.title('Удаляем пользователя')
     def test_delete_user(self):
